@@ -294,6 +294,100 @@ h1, h2, h3, h4, p { overflow-wrap: break-word; }
   .audio-row { padding: var(--space-6) var(--space-4); }
 }
 
+/* ---- STĂRILE RÂNDULUI --------------------------------------------------
+   Rândul are trei stări, și toate se citesc FĂRĂ culoare: din inel și din
+   text. În lumina de seară, pe telefon, o diferență de nuanță nu se vede. */
+
+/* 1. În redare. Fundalul nu se colorează și titlul nu se îngroașă: se aprinde
+   inelul și apare o singură linie de progres sub rând. */
+.audio-row--playing { background: var(--surface-alt); }
+.audio-row--playing .audio-row__play { border-color: var(--color-brand); color: var(--color-brand); }
+.audio-row__progress { grid-column: 1 / -1; height: 1px; background: var(--border-default); margin-top: var(--space-3); }
+.audio-row__progress i { display: block; height: 1px; background: var(--color-brand); }
+
+/* 2. Sub abonament, fără acces. Rândul NU se estompează până la ilizibil
+   (`opacity: 0.4` ar rupe contrastul); doar inelul devine linie de graniță și
+   play-ul încetează să mai fie o țintă. */
+.audio-row--locked .audio-row__play {
+  border-color: var(--border-default); color: var(--text-muted); cursor: not-allowed;
+}
+.audio-row--locked .audio-row__play:hover { border-color: var(--border-default); color: var(--text-muted); }
+/* Nota de acces stă pe rândul ei, sub titlu — NU lângă durată, unde ar împinge
+   coloana a treia peste marginea ecranului la 320px. */
+.audio-row__note { grid-column: 2 / -1; font-size: var(--fs-small); color: var(--text-muted); margin: var(--space-2) 0 0; }
+/* Linkul din notă e singura cale spre pagina de abonament din tot rândul, deci
+   trebuie apăsat cu degetul. Ca text în linie avea 18px înălțime — sub prag.
+   Prins de auditul responsive; versiunea din Claude Design are încă defectul. */
+.audio-row__note a {
+  font-weight: var(--fw-medium);
+  display: inline-flex; align-items: center; min-height: var(--tap-min);
+}
+
+/* 3. Ascultat până la capăt. O bifă de linie, nu o insignă. */
+.audio-row__done { color: var(--color-brand); display: inline-flex; }
+
+/* Numărul de materiale dintr-o categorie — informație, nu scor. */
+.audio-count {
+  font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted);
+  display: block; margin-bottom: var(--space-6);
+}
+
+/* ---- Poarta de abonament ----------------------------------------------
+   Nu e un card și nu e o ofertă: e o notă la piciorul listei. Fără preț (nu e
+   stabilit de clientă), fără urgență, fără insignă. */
+.gate {
+  border-top: var(--border-hair) solid var(--border-default);
+  padding: var(--space-8) 0 0; display: grid; gap: var(--space-4); justify-items: start;
+}
+.gate p { color: var(--text-muted); margin: 0; }
+
+/* ---- Bara de redare ---------------------------------------------------
+   Ultima linie a ecranului, nu un panou: o linie de păr deasupra, alb pe crem
+   și nimic altceva. Două controale și traseul de derulare, care e la rândul
+   lui o linie de păr.
+
+   Fără vizualizator de undă, fără ecualizator animat, fără viteză de redare.
+   Un player care se agită contrazice exact motivul pentru care cineva deschide
+   Hangtár-ul seara. E singurul element lipit din tot sistemul — restul regulii
+   „nimic fix" rămâne în picioare (fără antet lipicios, fără buton flotant). */
+.audio-player {
+  position: sticky; bottom: 0; z-index: 5;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-card); border-top: var(--border-hair) solid var(--border-default);
+}
+.audio-player__play {
+  width: var(--tap-min); height: var(--tap-min); flex: none;
+  border-radius: var(--radius-pill); border: var(--border-hair) solid var(--color-brand);
+  background: transparent; color: var(--color-brand-deep);
+  display: grid; place-items: center; cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.audio-player__play:hover { background: var(--color-brand); color: var(--text-on-brand); }
+.audio-player__body { min-width: 0; }
+.audio-player__title {
+  font-family: var(--font-body); font-size: var(--fs-small); font-weight: var(--fw-medium);
+  color: var(--color-brand-deep); margin: 0; max-width: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* Traseul de derulare e înalt de 44px ca ZONĂ, desenat ca 1px. */
+.audio-player__seek { min-height: var(--tap-min); display: grid; align-content: center; gap: var(--space-2); cursor: pointer; }
+.audio-player__track { height: 1px; background: var(--border-default); position: relative; }
+.audio-player__fill { position: absolute; left: 0; top: 0; height: 1px; background: var(--color-brand); }
+.audio-player__times {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-label); font-size: 0.7rem; letter-spacing: var(--ls-label); color: var(--text-muted);
+}
+.audio-player__side { display: flex; align-items: center; gap: var(--space-1); }
+.audio-player__icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: var(--tap-min); min-height: var(--tap-min);
+  background: transparent; border: 0; cursor: pointer; color: var(--color-brand);
+}
+.audio-player__icon:hover { color: var(--color-brand-deep); }
+@media (min-width: 640px) { .audio-player { padding: var(--space-4) var(--space-6); gap: var(--space-6); } }
+
 .audio-list { display: block; margin-bottom: var(--space-12); }
 .audio-empty { color: var(--text-muted); padding: var(--space-12) 0; }
 .hangtar__cats { margin-top: var(--space-12); }
