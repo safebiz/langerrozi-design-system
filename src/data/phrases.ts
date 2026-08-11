@@ -122,8 +122,19 @@ export const neverFabricate = [
   'număr de participanți sau de abonați',
   'certificări și diplome',
   'prețuri care nu sunt în magazinul live (prețul abonamentului Hangtár NU e stabilit)',
-  'durata programului de grup — documentul zice 10 săptămâni, site-ul zice 8; nedecis',
 ]
+
+/* ---- Decis, nu se mai reinventează ------------------------------------- */
+
+export const settled = {
+  /* Site-ul are încă pagina „8 hetes MBSR tanfolyam". Corectarea titlului, a
+     textului și a adresei aparține fazei de conținut — dar în design și în
+     copy se scrie 10. */
+  csoportosProgramHossza: '10 hetes',
+  /* „Fellélegzés" NU e brand separat. Nu apare ca supratitlu peste titlurile
+     de pagină, deși machetele lui Rozi îl foloseau așa. */
+  fellelegzesKulonMarka: false,
+}
 
 export const signature = signatureGroups.flatMap((g) => g.phrases)
 export const forbidden = forbiddenGroups.flatMap((g) => g.phrases)
