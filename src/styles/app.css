@@ -3,7 +3,12 @@
    Trei fonturi: Cormorant Garamond (titluri) · Roboto (text) · Montserrat (etichete)
    MOBILE-FIRST — doar `min-width`, niciodată `max-width`.
    ========================================================================= */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Roboto:wght@300;400;500;700&family=Montserrat:wght@500;600&display=swap');
+/* Cormorant se încarcă ȘI cu variantele ITALIC: „momentul de oprire" și
+   citatele folosesc `font-style: italic`. Fără `ital` în import, browserul
+   înclină artificial forma dreaptă (faux italic) și serifele se deformează —
+   se vede exact acolo unde brandul e cel mai expus. Prins la verificarea
+   generării din Claude Design, 2026-08-11. */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Roboto:wght@300;400;500;700&family=Montserrat:wght@500;600&display=swap');
 
 * { box-sizing: border-box; }
 
@@ -170,6 +175,42 @@ h1, h2, h3, h4, p { overflow-wrap: break-word; }
 .pause p { color: var(--color-ink); margin-left: auto; margin-right: auto; }
 .pause__closing { color: var(--color-brand-deep); font-family: var(--font-display); font-size: var(--fs-lead); font-style: italic; }
 
+/* ---- Intrare după STARE — „Most mire van szükséged?" ⭐ ----------------
+   Cardul e o UȘĂ, nu o ofertă: fără preț, fără insignă, fără contor.
+   Iconița stă într-un disc verde de brand — singurul verde saturat din card,
+   deci titlul rămâne pe verde închis. */
+.state {
+  display: flex; flex-direction: column; align-items: flex-start;
+  text-decoration: none; color: inherit;
+}
+.state__icon {
+  width: 46px; height: 46px; border-radius: var(--radius-pill);
+  background: var(--color-brand); color: var(--text-on-brand);
+  display: grid; place-items: center; margin-bottom: var(--space-4); flex: none;
+}
+.state h4 { font-size: 1.15rem; }
+.state p { color: var(--text-muted); margin-bottom: var(--space-4); flex: 1; }
+.state__go { color: var(--color-brand); display: inline-flex; }
+.state:hover .state__go { color: var(--color-brand-deep); }
+
+/* ---- Intrare după MOMENT — „Gyors segítség…" ---------------------------
+   Punte, nu secțiune grea: fără carduri, fără umbre, doar rânduri de text pe
+   banda caldă. Bejul apare o singură dată pe pagină, aici. */
+.quick__lead { color: var(--text-muted); margin-bottom: var(--space-12); }
+.quick__grid { gap: var(--space-8); }
+.quick__item {
+  display: grid; gap: var(--space-2); justify-items: start;
+  text-decoration: none; color: inherit; min-height: var(--tap-min);
+}
+.quick__icon { color: var(--color-brand); display: inline-flex; margin-bottom: var(--space-2); }
+.quick__title {
+  font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--color-brand-deep);
+}
+.quick__text { color: var(--text-muted); font-size: var(--fs-small); max-width: 28em; }
+.quick__go { color: var(--color-brand); display: inline-flex; margin-top: var(--space-2); }
+.quick__item:hover .quick__go { color: var(--color-brand-deep); }
+
 /* ---- Card audio (Hangtár) — componenta-semnătură a site-ului nou ------- */
 .audio-card { display: flex; align-items: flex-start; gap: var(--space-4); text-align: left; }
 .audio-card__play {
@@ -186,8 +227,15 @@ h1, h2, h3, h4, p { overflow-wrap: break-word; }
   font-family: var(--font-label); font-size: var(--fs-eyebrow); letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--text-muted); margin-bottom: var(--space-2);
 }
-.audio-card__body p { color: var(--text-muted); margin: 0; }
+.audio-card__body p { color: var(--text-muted); margin: 0 0 var(--space-3); }
+.audio-card__foot { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
 .audio-card__lock { font-size: var(--fs-small); color: var(--color-brand-deep); }
+/* Descărcarea e o țintă de atingere reală, nu o pictogramă de 16px. */
+.audio-card__download {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-height: var(--tap-min); font-size: var(--fs-small); color: var(--color-brand);
+}
+.audio-card__download:hover { color: var(--color-brand-deep); }
 
 /* ---- Pașii unui program ------------------------------------------------ */
 .steps { display: grid; gap: var(--space-8); counter-reset: step; }

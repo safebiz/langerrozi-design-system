@@ -2,6 +2,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Pause } from './components/Pause'
 import { Services } from './components/Services'
+import { StateEntry, QuickHelp } from './components/StateEntry'
 import { Hangtar } from './components/Hangtar'
 import { Steps } from './components/Steps'
 import { Offers } from './components/Offers'
@@ -49,6 +50,10 @@ export function App() {
       <Pause />
       <Services />
       <Steps />
+      {/* Cele două intrări în Hangtár, înaintea bibliotecii propriu-zise:
+          după STARE și după MOMENT. Vizitatoarea nu știe ce categorie caută. */}
+      <StateEntry />
+      <QuickHelp />
       <Hangtar />
       <Offers />
       <LeadMagnet />

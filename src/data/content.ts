@@ -152,14 +152,17 @@ export interface HangtarItem {
   minutes: number
   text: string
   access: 'free' | 'member'
+  /* Rozi a cerut explicit „buton download unde e permis" — deci descărcarea e
+     o proprietate PER MATERIAL, nu o regulă globală. Ea decide unde. */
+  download?: boolean
 }
 
 /* PÉLDÁK a struktúrára — nem valós felvételek. A Hangtár még nem létezik. */
 export const hangtarSamples: HangtarItem[] = [
-  { title: 'Csendes megérkezés', category: 'Elcsendesedések', minutes: 12, text: 'Rövid gyakorlat arra, hogy megérkezz oda, ahol éppen vagy.', access: 'free' },
-  { title: 'Napindító jelenlétgyakorlat', category: 'Elcsendesedések', minutes: 8, text: 'Nyolc perc, mielőtt elindul a nap és elindulnak a gondolatok.', access: 'member' },
+  { title: 'Csendes megérkezés', category: 'Elcsendesedések', minutes: 12, text: 'Rövid gyakorlat arra, hogy megérkezz oda, ahol éppen vagy.', access: 'free', download: true },
+  { title: 'Napindító jelenlétgyakorlat', category: 'Elcsendesedések', minutes: 8, text: 'Nyolc perc, mielőtt elindul a nap és elindulnak a gondolatok.', access: 'member', download: true },
   { title: 'Amikor túl sok minden egyszerre', category: 'Kapaszkodók', minutes: 6, text: 'Ha most nehéz, és nincs időd hosszú gyakorlatra.', access: 'member' },
-  { title: 'Fél napos egyéni elvonulás', category: 'Egyéni elvonulás', minutes: 210, text: 'Vezetett útvonal egy csendes délutánra, otthon.', access: 'member' },
+  { title: 'Fél napos egyéni elvonulás', category: 'Egyéni elvonulás', minutes: 210, text: 'Vezetett útvonal egy csendes délutánra, otthon.', access: 'member', download: true },
 ]
 
 export const hangtarIntro = {
@@ -167,6 +170,50 @@ export const hangtarIntro = {
   title: 'Hanganyagok, amikor szükséged van rájuk',
   subtitle: 'Kereshető, kategóriák szerint rendezett hangtár – elcsendesedések, elmélkedések és kapaszkodók.',
   searchPlaceholder: 'Keresés a hangtárban…',
+}
+
+/* ---- INTRARE DUPĂ STARE — „Most mire van szükséged?" ⭐ ----------------
+   Tiparul din machetele lui Rozi (`redesign/mockups/01-hangtar-oldal.png`),
+   transcris ca text — imaginile NU intră în repo. Textele sunt ale ei,
+   verbatim din machetă.
+
+   ⚠️ Starea se scrie la PERSOANA I („Fáradt vagyok"), sublinia la persoana a
+   II-a. „Fáradt vagy?" ar fi diagnostic pus de altcineva — exact ce brandul
+   refuză. Dacă adaugi stări noi, păstrează persoana.                       */
+import type { IconName } from '../components/Icon'
+
+export interface StateNeed {
+  slug: string
+  icon: IconName
+  title: string
+  text: string
+}
+
+export const stateEntryIntro = {
+  eyebrow: 'Hangtár',
+  title: 'Most mire van szükséged?',
+  subtitle: 'Válassz élethelyzeted szerint, és találd meg a hozzá illő hanganyagot.',
+}
+
+export const states: StateNeed[] = [
+  { slug: 'nehez-lecsendesedni', icon: 'calm', title: 'Nehéz lecsendesedni', text: 'Amikor pörög az agy, és nem tudsz megállni.' },
+  { slug: 'tulterhelt', icon: 'overload', title: 'Túlterheltnek érzem magam', text: 'Amikor sok minden nehezedik rám egyszerre.' },
+  { slug: 'sok-a-gondolat', icon: 'thoughts', title: 'Sok a gondolat', text: 'Amikor nem tudok kiszállni a fejemben futó körökből.' },
+  { slug: 'faradt-vagyok', icon: 'tired', title: 'Fáradt vagyok', text: 'Amikor kimerültnek érzem magam testben és lélekben.' },
+  { slug: 'nehez-erzesek', icon: 'feelings', title: 'Nehéz érzésekkel vagyok együtt', text: 'Amikor erős érzések vannak jelen bennem.' },
+  { slug: 'kapcsolodni-onmagamhoz', icon: 'self', title: 'Szeretnék kapcsolódni önmagamhoz', text: 'Amikor szükségem van egy kis időre, csak magamnak.' },
+]
+
+/* ---- INTRARE DUPĂ MOMENT — „Gyors segítség…" ---------------------------
+   Al doilea tipar din aceeași machetă: pentru cine are trei minute, nu o oră. */
+export const moments = {
+  title: 'Gyors segítség a nap bármely pillanatában',
+  subtitle: 'Rövid hanganyagok, amikor csak néhány perced van magadra.',
+  items: [
+    { icon: 'clock' as IconName, title: '3 perces gyakorlatok', text: 'Gyors visszakapcsolódás a jelen pillanathoz.' },
+    { icon: 'calm' as IconName, title: 'Munka közben', text: 'Rövid szünetekhez, fókusz visszanyeréséhez.' },
+    { icon: 'self' as IconName, title: 'Két feladat között', text: 'Egy kis levegővétel, hogy könnyebb legyen tovább lépni.' },
+  ],
 }
 
 /* ---- Program felépítése (pașii) ---------------------------------------- */

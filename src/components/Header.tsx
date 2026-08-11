@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button } from './Button'
+import { Icon } from './Icon'
 import { nav, contact } from '../data/content'
 
 /**
@@ -48,7 +49,7 @@ export function Header() {
           <div className="header__social">
             {contact.social.map((s) => (
               <a key={s.href} href={s.href} aria-label={s.label} title={s.label}>
-                {s.label.charAt(0)}
+                <Icon name={s.label.toLowerCase() === 'facebook' ? 'facebook' : 'instagram'} size={18} />
               </a>
             ))}
           </div>

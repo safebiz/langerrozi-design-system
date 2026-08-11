@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { hangtarCategories, hangtarIntro, hangtarSamples } from '../data/content'
 import { SectionHeading } from './SectionHeading'
 import { Badge } from './Badge'
+import { Icon } from './Icon'
 
 /**
  * Langer Rozi — HANGTÁR: biblioteca audio.
@@ -85,7 +86,7 @@ export function Hangtar() {
           {visible.map((item) => (
             <article key={item.title} className="card audio-card">
               <button className="audio-card__play" type="button" aria-label={`${item.title} lejátszása`}>
-                ▶
+                <Icon name="play" size={14} />
               </button>
               <div className="audio-card__body">
                 <div className="audio-card__meta">
@@ -94,11 +95,19 @@ export function Hangtar() {
                 </div>
                 <h4>{item.title}</h4>
                 <p>{item.text}</p>
-                {item.access === 'member' ? (
-                  <p className="audio-card__lock">Előfizetéssel érhető el</p>
-                ) : (
-                  <p className="audio-card__lock">Ingyenes</p>
-                )}
+                <div className="audio-card__foot">
+                  <span className="audio-card__lock">
+                    {item.access === 'member' ? 'Előfizetéssel érhető el' : 'Ingyenes'}
+                  </span>
+                  {/* Descărcarea apare doar unde Rozi o permite — cerință
+                      explicită din documentul ei, nu opțiune globală. */}
+                  {item.download && (
+                    <a className="audio-card__download" href="#" aria-label={`${item.title} letöltése`}>
+                      <Icon name="download" size={16} />
+                      <span>Letöltés</span>
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           ))}
