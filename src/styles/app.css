@@ -97,6 +97,10 @@ h1, h2, h3, h4, p { overflow-wrap: break-word; }
 .btn--secondary:hover { background: var(--color-brand); color: var(--text-on-brand); }
 .btn--on-dark { background: var(--color-white); color: var(--color-brand-deep); }
 .btn--on-dark:hover { background: var(--color-sage); color: var(--color-brand-deep); }
+/* `ghost` = acțiune secundară dintr-un flux, fără greutate de buton. */
+.btn--ghost { background: transparent; color: var(--color-brand-deep); padding-left: 0; padding-right: 0; }
+.btn--ghost:hover { color: var(--color-brand); }
+.btn[aria-disabled='true'], .btn:disabled { opacity: 0.45; pointer-events: none; }
 /* Pe mobil CTA-ul principal ocupă toată lățimea — țintă mare, ușor de atins. */
 .btn--block { width: 100%; }
 @media (min-width: 640px) { .btn--block { width: auto; } }
@@ -117,6 +121,9 @@ h1, h2, h3, h4, p { overflow-wrap: break-word; }
 /* ---- Section heading --------------------------------------------------- */
 .section-heading { text-align: center; max-width: 660px; margin: 0 auto var(--space-12); }
 .section-heading p { color: var(--text-muted); font-size: var(--fs-lead); margin-left: auto; margin-right: auto; }
+.section-heading--start { text-align: left; margin-left: 0; max-width: none; }
+.section-heading--start .rule { margin-left: 0; }
+.section-heading--start p { margin-left: 0; max-width: var(--measure); }
 
 /* ---- Card --------------------------------------------------------------
    Alb pe crem. Umbra e aproape absentă — cardul se distinge prin contrastul
@@ -129,6 +136,11 @@ h1, h2, h3, h4, p { overflow-wrap: break-word; }
   transition: transform var(--transition), box-shadow var(--transition);
 }
 .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+/* `flat` = card care nu se ridică (liste de referință, grile informative).
+   `quiet` = fără fundal și fără contur; doar spațierea rămâne. */
+.card--flat:hover { transform: none; box-shadow: var(--shadow-sm); }
+.card--quiet { background: transparent; border-color: transparent; box-shadow: none; padding: 0; }
+.card--quiet:hover { transform: none; box-shadow: none; }
 
 .grid { display: grid; gap: var(--space-6); }
 .grid--2, .grid--3 { grid-template-columns: 1fr; }
@@ -211,31 +223,90 @@ h1, h2, h3, h4, p { overflow-wrap: break-word; }
 .quick__go { color: var(--color-brand); display: inline-flex; margin-top: var(--space-2); }
 .quick__item:hover .quick__go { color: var(--color-brand-deep); }
 
-/* ---- Card audio (Hangtár) — componenta-semnătură a site-ului nou ------- */
-.audio-card { display: flex; align-items: flex-start; gap: var(--space-4); text-align: left; }
-.audio-card__play {
-  flex: 0 0 auto; width: var(--tap-min); height: var(--tap-min);
-  border-radius: var(--radius-pill); border: 1px solid var(--color-brand);
-  background: var(--color-brand); color: var(--text-on-brand);
-  display: grid; place-items: center; cursor: pointer; font-size: 0.9rem;
+/* =========================================================================
+   HANGTÁR — cardul audio, DIRECȚIA C „Csend" (aleasă de client, 2026-08-11)
+
+   Un RÂND, nu un card: nici fundal, nici umbră, doar o linie de păr și mult
+   aer. Lista se răsfoiește cu degetul, seara, cu telefonul în mână — și e
+   forma pe care clienta însăși a desenat-o în machetele ei.
+
+   Direcțiile A („Kotta", editorială) și B („Ablak", pe fotografie) au fost
+   evaluate și respinse — motivele sunt în README, ca să nu fie repropuse.
+   ========================================================================= */
+.audio-row {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+  gap: var(--space-4); padding: var(--space-6) var(--space-2);
+  border-bottom: var(--border-hair) solid var(--border-default); background: transparent;
   transition: background var(--transition);
 }
-.audio-card__play:hover { background: var(--color-brand-deep); border-color: var(--color-brand-deep); }
-.audio-card__body { min-width: 0; flex: 1; }
-.audio-card__meta {
-  display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center;
-  font-family: var(--font-label); font-size: var(--fs-eyebrow); letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--text-muted); margin-bottom: var(--space-2);
+.audio-row:hover { background: var(--surface-alt); }
+.audio-list .audio-row:first-child { border-top: var(--border-hair) solid var(--border-default); }
+
+/* Inelul de play e desenat cu o singură linie. Umplerea ar aduce greutate
+   într-o listă care trebuie să respire. 44px, apăsabil cu degetul. */
+.audio-row__play {
+  flex: 0 0 auto; width: var(--tap-min); height: var(--tap-min);
+  border-radius: var(--radius-pill); border: var(--border-hair) solid var(--border-strong);
+  background: transparent; color: var(--color-brand-deep);
+  display: grid; place-items: center; cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
 }
-.audio-card__body p { color: var(--text-muted); margin: 0 0 var(--space-3); }
-.audio-card__foot { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
-.audio-card__lock { font-size: var(--fs-small); color: var(--color-brand-deep); }
-/* Descărcarea e o țintă de atingere reală, nu o pictogramă de 16px. */
-.audio-card__download {
+.audio-row__play:hover { border-color: var(--color-brand); color: var(--color-brand); }
+
+.audio-row__body { min-width: 0; }
+.audio-row__title {
+  font-family: var(--font-body); font-size: 1.05rem; font-weight: var(--fw-medium);
+  color: var(--color-brand-deep); margin: 0 0 2px;
+}
+.audio-row__text { color: var(--text-muted); font-size: var(--fs-small); margin: 0; max-width: none; }
+
+.audio-row__side { display: grid; gap: var(--space-1); justify-items: end; text-align: right; }
+.audio-row__access { display: flex; align-items: center; gap: var(--space-2); }
+.audio-meta {
+  font-family: var(--font-label); font-size: var(--fs-eyebrow); font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-muted);
+}
+/* Accesul se distinge prin PUNCT + text, nu doar prin nuanță: pe telefon, în
+   lumină de seară, diferența de nuanță singură nu se vede. */
+.audio-access {
+  font-family: var(--font-label); font-size: var(--fs-eyebrow); letter-spacing: var(--ls-label);
+  text-transform: uppercase; color: var(--color-brand-deep);
   display: inline-flex; align-items: center; gap: var(--space-2);
-  min-height: var(--tap-min); font-size: var(--fs-small); color: var(--color-brand);
 }
-.audio-card__download:hover { color: var(--color-brand-deep); }
+.audio-access--member::before {
+  content: ''; width: 7px; height: 7px; border-radius: var(--radius-pill);
+  background: var(--color-brand); flex: none;
+}
+.audio-access--free { color: var(--text-muted); }
+
+/* Descărcarea e o țintă de atingere reală, nu o pictogramă de 16px. */
+.audio-row__download {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: var(--tap-min); min-height: var(--tap-min); color: var(--color-brand);
+}
+.audio-row__download:hover { color: var(--color-brand-deep); }
+
+/* De la 640px rândul primește mai mult aer lateral. Coloanele rămân trei:
+   a patra ar fi împins titlurile lungi în maghiară („Fél napos egyéni
+   elvonulás") peste marginea ecranului — exact defectul care a doborât
+   direcția B la 320px. */
+@media (min-width: 640px) {
+  .audio-row { padding: var(--space-6) var(--space-4); }
+}
+
+.audio-list { display: block; margin-bottom: var(--space-12); }
+.audio-empty { color: var(--text-muted); padding: var(--space-12) 0; }
+.hangtar__cats { margin-top: var(--space-12); }
+.hangtar__cat-text { color: var(--text-muted); margin: 0; }
+
+/* ---- Banda de filtre ---------------------------------------------------
+   Butonul e o coajă fără stil: badge-ul dinăuntru poartă starea. Are totuși
+   44px înălțime, altfel filtrul nu se apasă cu degetul. */
+.filterbar { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-8); }
+.filterbar button {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  min-height: var(--tap-min); display: inline-flex; align-items: center;
+}
 
 /* ---- Pașii unui program ------------------------------------------------ */
 .steps { display: grid; gap: var(--space-8); counter-reset: step; }
@@ -403,9 +474,18 @@ h1, h2, h3, h4, p { overflow-wrap: break-word; }
   border: 1px solid var(--border-default); border-radius: var(--radius-sm);
 }
 .field__input:focus { border-color: var(--color-brand); }
+textarea.field__input { min-height: 120px; line-height: var(--lh-body); }
+select.field__input { appearance: none; padding-right: 2.5rem; }
+.field__wrap { position: relative; }
+.field__input--icon { padding-right: 2.75rem; }
+.field__icon {
+  position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+  color: var(--color-brand); pointer-events: none; display: inline-flex;
+}
+.field__hint { font-size: var(--fs-small); color: var(--text-muted); }
 /* Eroarea NU e roșie: paleta nu are roșu. Contur gros + text îngroșat. */
 .field__error { color: var(--color-ink); font-weight: var(--fw-medium); font-size: var(--fs-small); }
-.field__input[aria-invalid='true'] { border-width: 2px; border-color: var(--color-ink); }
+.field__input[aria-invalid='true'] { border-width: var(--border-thick); border-color: var(--color-ink); }
 /* Rânduri de bifă: ținta de atingere e TOT rândul, nu căsuța de 13px. */
 .choice { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap-min); cursor: pointer; }
 .choice input { width: 22px; height: 22px; accent-color: var(--color-brand); flex: 0 0 auto; }

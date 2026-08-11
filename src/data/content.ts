@@ -230,11 +230,17 @@ export const steps = [
    extrapola un abonament Hangtár — Rozi încă nu l-a stabilit.            */
 export interface Offer {
   name: string
-  price: string
+  /* Lipsa prețului NU e o scăpare: cardul afișează „Az ár még nincs
+     meghatározva." Prețul abonamentului Hangtár nu e stabilit de clientă. */
+  price?: string
   compare?: string
   currency: string
   tagline: string
   highlight: boolean
+  /* Panglica descrie CE E produsul, nu ce aleg alții. „Legtöbben ezt
+     választják" ar fi o afirmație despre comportamentul clientelor, pe care
+     nu o putem verifica — vezi `neverFabricate` din phrases.ts. */
+  ribbon?: string
   features: string[]
 }
 
@@ -264,7 +270,17 @@ export const offers: Offer[] = [
     currency: 'RON',
     tagline: 'A tudatos jelenlét alapjai, lépésről lépésre.',
     highlight: true,
+    ribbon: 'Teljes program',
     features: ['Vezetett gyakorlatok', 'Tudományos háttér, közérthetően', 'Otthoni gyakorlás', 'Írásos segédanyagok'],
+  },
+  {
+    /* Locul rămâne gol DELIBERAT. Nu inventa un preț și nu scoate cardul —
+       aici se vede cum arată sistemul când o cifră lipsește încă. */
+    name: 'Hangtár előfizetés',
+    currency: 'RON',
+    tagline: 'Hozzáférés a teljes hanganyag-gyűjteményhez.',
+    highlight: false,
+    features: ['Minden kategória', 'Új anyagok havonta', 'Letöltés, ahol engedélyezett'],
   },
 ]
 

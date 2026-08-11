@@ -65,12 +65,31 @@ cliente reale; textele vin de la ele, cu acord.
 
 ---
 
-## Componenta-semnătură: Hangtár
+## Componenta-semnătură: Hangtár — direcția C „Csend"
 
 Biblioteca audio (`src/components/Hangtar.tsx`) e piesa centrală a site-ului nou: căutare, filtrare
-pe șase categorii reale, titlu + descriere + durată în minute, buton de play de 44px și marcaj de
-acces pentru abonați. Nu există încă pe site — materialele din `hangtarSamples` sunt **exemple de
-structură**, categoriile sunt reale.
+pe șase categorii reale, titlu + descriere + durată, buton de play de 44px, marcaj de acces pentru
+abonați și **descărcare per material** — clienta a cerut-o „unde e permis", deci e o proprietate a
+materialului, nu o regulă globală.
+
+Forma e **un rând, nu un card**: fără fundal, fără umbră, doar o linie de păr și mult aer. Lista se
+răsfoiește cu degetul, seara. Nu există încă pe site — materialele din `hangtarSamples` sunt
+**exemple de structură**, categoriile sunt reale.
+
+### De ce C, și nu A sau B
+
+Trei direcții au fost generate și evaluate; clienta a ales C (2026-08-11). Celelalte două rămân
+documentate aici ca să nu fie repropuse:
+
+| | De ce a căzut |
+|---|---|
+| **A · „Kotta"** — editorială, titlu serif mare, durata ca număr de pagină | Frumoasă, dar cere lățime: într-o grilă de trei coloane se strânge urât. Fundalul alb pe crem forma o placă cu muchii vizibile, contrazicând propria intenție de „linie de păr, fără chenar" |
+| **B · „Ablak"** — fotografia e cardul | Două defecte măsurate: etichetele albe de sus stăteau pe fotografie **fără văl**, cu contrast de 1,76–3,45:1 pe trei din patru imagini (prag 4,5:1); și cardul **ieșea din ecran cu 38px la 320px**, fiindcă cele două etichete nu încăpeau pe un rând. În plus cere fotografii de atmosferă — perete, pernă, ceașcă — pe care clienta nu le are: toate cele 38 au un om în cadru |
+
+**Intrarea în bibliotecă nu se face doar prin categorii.** `StateEntry.tsx` adaugă două uși venite
+din machetele clientei: după **stare** („Fáradt vagyok", „Sok a gondolat") și după **moment**
+(„3 perces gyakorlatok", „munka közben"). Vizitatoarea nu știe ce categorie caută, dar știe că e
+obosită.
 
 A doua componentă cu identitate proprie e **„momentul de oprire"** (`Pause.tsx`) — singura secțiune
 din sistem care nu cere nimic: fără buton, fără link. Dacă i se adaugă un CTA, își pierde rostul.

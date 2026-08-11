@@ -23,20 +23,28 @@ export function Offers() {
         <div className="grid grid--3 offer">
           {offers.map((o) => (
             <div key={o.name} className={`card plan${o.highlight ? ' plan--highlight' : ''}`}>
-              {o.highlight && (
+              {o.ribbon && (
                 <div className="plan__ribbon">
-                  <Badge variant="brand">Legkeresettebb</Badge>
+                  <Badge variant="brand">{o.ribbon}</Badge>
                 </div>
               )}
               <h4 className="plan__name">{o.name}</h4>
               <p className="plan__tagline">{o.tagline}</p>
               <div className="plan__price">
-                <span className="plan__amount">{o.price}</span>
-                <span className="plan__unit">{o.currency}</span>
-                {o.compare && (
-                  <span className="plan__compare">
-                    {o.compare} {o.currency}
-                  </span>
+                {o.price ? (
+                  <>
+                    <span className="plan__amount">{o.price}</span>
+                    <span className="plan__unit">{o.currency}</span>
+                    {o.compare && (
+                      <span className="plan__compare">
+                        {o.compare} {o.currency}
+                      </span>
+                    )}
+                  </>
+                ) : (
+                  /* Cinstit, nu gol: spune că prețul nu e stabilit, în loc să
+                     inventeze o cifră sau să ascundă cardul. */
+                  <span className="plan__unit">Az ár még nincs meghatározva.</span>
                 )}
               </div>
               <ul className="plan__features">
@@ -44,8 +52,8 @@ export function Offers() {
                   <li key={f}>{f}</li>
                 ))}
               </ul>
-              <Button variant={o.highlight ? 'primary' : 'secondary'} href="/shop">
-                érdekel
+              <Button variant={o.highlight ? 'primary' : 'secondary'} href="/shop" disabled={!o.price}>
+                {o.price ? 'érdekel' : 'Hamarosan'}
               </Button>
             </div>
           ))}

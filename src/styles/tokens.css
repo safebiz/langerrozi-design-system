@@ -79,6 +79,13 @@
   --text-on-sage: var(--color-brand-deep);
   --text-on-beige: var(--color-ink);
 
+  /* Text peste fotografie. Vălul e o ASIGURARE, nu o soluție: textul stă pe
+     zona goală de perete din cadru. Dacă ai nevoie de văl ca să se citească,
+     ai ales cadrul greșit — vezi de ce a căzut direcția B, în README. */
+  --scrim-photo-bottom: linear-gradient(to top, rgba(42, 75, 58, 0.66) 0%, rgba(42, 75, 58, 0) 60%);
+
+  --focus-ring: 3px solid var(--color-brand);
+
   /* ---- Tipografie — TREI ROLURI ----------------------------------------
      Serif la titluri = decizia care aduce calmul din machetele lui Rozi.
      Roboto rămâne la text (lizibilitate), Montserrat coboară la etichete.
@@ -114,7 +121,8 @@
   --lh-body: 1.7;      /* text lung — mai aerisit decât 1,6: se citește seara, obosit */
 
   --ls-display: 0;         /* serif: fără tracking negativ, îi strică ritmul */
-  --ls-eyebrow: 0.12em;    /* eticheta UPPERCASE */
+  --ls-eyebrow: 0.12em;    /* eticheta de SECȚIUNE, UPPERCASE */
+  --ls-label: 0.08em;      /* eticheta din interiorul unui card — mai strânsă */
 
   /* Lungimea rândului. Textele lui Rozi sunt lungi și introspective; peste
      68 de caractere devin greu de urmărit.                                */
@@ -164,12 +172,20 @@
   --shadow-sm: 0 1px 3px rgba(43, 45, 47, 0.04);
   --shadow-md: 0 8px 28px rgba(43, 45, 47, 0.07);
 
+  --border-hair: 1px;
+  --border-thick: 2px;     /* eroare de formular: contur gros, nu roșu */
+
   /* ---- Motiv: linia scurtă de sub titlu ---------------------------------
      Semnătura vizuală din machetele lui Rozi. La titluri de secțiune, nu
      peste tot.                                                            */
   --rule-width: 48px;
   --rule-color: var(--color-brand);
 
-  /* ---- Motion — lent, nimic care sare ----------------------------------- */
-  --transition: 260ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* ---- Motion — lent, nimic care sare -----------------------------------
+     Fără bounce, fără spring, fără parallax, fără animații în buclă, fără
+     pulsuri de atenție. `prefers-reduced-motion` OPREȘTE efectele. */
+  --duration: 260ms;
+  --duration-slow: 520ms;   /* fade-in de fotografie, apariție de panou */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: var(--duration) var(--ease);
 }
