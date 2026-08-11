@@ -1,0 +1,175 @@
+/* =========================================================================
+   Langer Rozi — Design Tokens (SINGLE SOURCE OF TRUTH)
+
+   LOCKED: hexurile de mai jos + cele trei familii de fonturi + arhitectura
+   mobile-first. Restul (layout, densitate, ritm, ornament) e liber.
+
+   Culorile NU sunt citite dintr-un screenshot: verdele de brand e măsurat pe
+   pixeli în logo (34.554 px identici în langer-rozi-d500.png), restul sunt
+   citite din CSS-ul randat pe langerrozi.ro (--global-palette*), 2026-08-11.
+
+   ⚠️ Fișierul ăsta trebuie să fie SUPRASETUL a tot ce folosesc componentele.
+   Claude Design regenerează tokens/*.css DIN el la fiecare rebuild — un token
+   folosit în design dar absent aici dispare tăcut, iar o variabilă CSS
+   nedefinită invalidează TOATĂ declarația. Adaugi un token în design ⇒ îl
+   adaugi și aici, în același commit.
+   ========================================================================= */
+
+:root {
+  /* ---- Culori brand (LOCKED) -------------------------------------------
+     Un singur verde saturat pe ecran la un moment dat. Dacă butonul e verde
+     de brand, titlul nu e.                                                */
+  --color-brand: #5c755f;          /* verdele din LOGO — butoane, iconițe, accente, logo mono */
+  --color-brand-deep: #2a4b3a;     /* verdele închis de pe site — titluri de secțiune, fundal închis, hover */
+
+  /* ---- Suprafețe (din paleta site-ului live) ---------------------------- */
+  --color-cream: #f8f5f1;          /* FUNDALUL PAGINII. Nu alb. */
+  --color-mint: #f5faf7;           /* verde foarte pal — carduri pe crem */
+  --color-sage: #bfd3c9;           /* verde pal — benzi de secțiune, separatoare */
+  --color-beige: #e8dfd4;          /* bej cald — accent rar */
+  --color-white: #ffffff;          /* carduri, contrast */
+
+  /* ---- Text ------------------------------------------------------------- */
+  --color-ink: #2b2d2f;            /* text curent */
+  --color-ink-muted: #5f6467;      /* text secundar — 6,89:1 pe crem */
+
+  /* ---- SCOS DIN PALETĂ --------------------------------------------------
+     Rozul #fbd2cd EXISTĂ în marca color (11.628 px), dar Rozi nu-l vrea în
+     brand (decizie 2026-08-11). NU se folosește nicăieri în interfață.
+     De aceea varianta implicită de logo în interfață e cea MONO VERDE, nu
+     cea color. Nu reintroduce rozul ca accent, badge sau fundal.           */
+
+  /* ---- Alias-uri semantice ---------------------------------------------- */
+  --text-heading: var(--color-brand-deep);
+  --text-body: var(--color-ink);
+  --text-muted: var(--color-ink-muted);
+  --text-on-dark: var(--color-white);
+  --text-link: var(--color-brand);
+  --text-link-hover: var(--color-brand-deep);
+
+  --surface-page: var(--color-cream);
+  --surface-alt: var(--color-mint);
+  --surface-card: var(--color-white);
+  --surface-band: var(--color-sage);
+  --surface-warm: var(--color-beige);
+  --surface-deep: var(--color-brand-deep);
+
+  --border-default: #ded8d0;       /* linie caldă pe crem — nu gri rece */
+  --border-strong: #c9beb2;
+
+  --action-primary: var(--color-brand);
+  --action-primary-hover: var(--color-brand-deep);
+
+  /* ---- CONTRAST — măsurat, nu estimat (WCAG 2.1, 2026-08-11) ------------
+       alb pe brand #5c755f ........ 5,04:1  ✅ text normal
+       alb pe deep  #2a4b3a ........ 9,70:1  ✅
+       ink pe sage  #bfd3c9 ........ 8,81:1  ✅
+       deep pe sage ................ 6,18:1  ✅
+       ink pe crem ................ 12,72:1  ✅
+       brand pe crem ............... 4,64:1  ✅ la limită — OK ca text
+       brand pe bej ................ 3,83:1  ⚠️ doar text mare / grafică
+       brand pe sage ............... 3,21:1  ⚠️ doar grafică, NU text mic
+       alb pe sage ................. 1,57:1  🔴 INVIZIBIL — nu face asta
+
+     🔴 Site-ul live FACE greșeala de jos: butonul principal are hover pe
+     verde pal cu text alb, deci la trecerea cu mouse-ul textul dispare.
+     În sistem, pe verde pal textul e ÎNTOTDEAUNA ink sau deep.            */
+  --text-on-brand: var(--color-white);
+  --text-on-deep: var(--color-white);
+  --text-on-sage: var(--color-brand-deep);
+  --text-on-beige: var(--color-ink);
+
+  /* ---- Tipografie — TREI ROLURI ----------------------------------------
+     Serif la titluri = decizia care aduce calmul din machetele lui Rozi.
+     Roboto rămâne la text (lizibilitate), Montserrat coboară la etichete.
+     Toate trei au subsetul latin-ext ⇒ „ő" și „ű" se afișează corect.
+     Un font fără latin-ext e INUTILIZABIL pentru maghiară.                */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;  /* H1–H3 */
+  --font-body: 'Roboto', system-ui, -apple-system, sans-serif;              /* text + UI + butoane */
+  --font-label: 'Montserrat', system-ui, sans-serif;                        /* eyebrow / etichete UPPERCASE */
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Cormorant e subțire prin natura lui. Peste 500 devine greoi și pierde
+     eleganța; sub ~22px devine fragil — sub pragul ăsta titlurile trec pe
+     Roboto Medium (vezi --fs-h4 și titlul de card).                       */
+  --fw-display: 400;
+  --fw-display-strong: 500;
+
+  --fs-hero: clamp(2.6rem, 7vw, 4.25rem);   /* H1 hero — serif, mare, aerisit */
+  --fs-h1: clamp(2.1rem, 5vw, 3.1rem);
+  --fs-h2: clamp(1.75rem, 4vw, 2.5rem);
+  --fs-h3: clamp(1.4rem, 3vw, 1.75rem);
+  --fs-h4: 1.15rem;                          /* titlu de card — Roboto, NU serif */
+  --fs-lead: 1.15rem;
+  --fs-body: 1.05rem;
+  --fs-small: 0.9rem;
+  --fs-eyebrow: 0.78rem;
+
+  --lh-tight: 1.18;    /* titluri serif */
+  --lh-body: 1.7;      /* text lung — mai aerisit decât 1,6: se citește seara, obosit */
+
+  --ls-display: 0;         /* serif: fără tracking negativ, îi strică ritmul */
+  --ls-eyebrow: 0.12em;    /* eticheta UPPERCASE */
+
+  /* Lungimea rândului. Textele lui Rozi sunt lungi și introspective; peste
+     68 de caractere devin greu de urmărit.                                */
+  --measure: 34em;
+
+  /* ---- Spacing — generos. Spațiul gol e element de design, nu lipsă. ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --container-max: 1180px;
+  --container-edge: 1.25rem;     /* mobil. Crește la 2rem de la 640px. */
+
+  /* ---- MOBILE-FIRST -----------------------------------------------------
+     Publicul lui Rozi deschide site-ul de pe telefon (decizie taki,
+     2026-08-11). Stilurile de BAZĂ sunt cele de mobil; tot ce e mai mare se
+     adaugă prin `@media (min-width: …)`. NU folosi `max-width` nicăieri —
+     amestecul de direcții e ce rupe sistemul.
+
+     Trei praguri, atât. Nu inventa altele.                                */
+  --bp-sm: 640px;
+  --bp-md: 900px;
+  --bp-lg: 1200px;
+
+  /* Orice link, buton sau control interactiv are cel puțin atât pe ÎNĂLȚIME
+     și pe LĂȚIME. Verifică cu:
+     node wat/tools/responsive-audit.js --url <url>                        */
+  --tap-min: 44px;
+
+  /* ---- Radii & shadow ---------------------------------------------------
+     Colțuri mari și rotunde, nimic ascuțit. Umbra e aproape absentă:
+     cardul se distinge prin contrastul alb-pe-crem, nu prin umbră — umbra
+     puternică sugerează grabă și interfață de aplicație.                   */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 3px rgba(43, 45, 47, 0.04);
+  --shadow-md: 0 8px 28px rgba(43, 45, 47, 0.07);
+
+  /* ---- Motiv: linia scurtă de sub titlu ---------------------------------
+     Semnătura vizuală din machetele lui Rozi. La titluri de secțiune, nu
+     peste tot.                                                            */
+  --rule-width: 48px;
+  --rule-color: var(--color-brand);
+
+  /* ---- Motion — lent, nimic care sare ----------------------------------- */
+  --transition: 260ms cubic-bezier(0.4, 0, 0.2, 1);
+}
