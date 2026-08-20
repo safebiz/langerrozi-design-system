@@ -82,6 +82,7 @@
   /* Text peste fotografie. Vălul e o ASIGURARE, nu o soluție: textul stă pe
      zona goală de perete din cadru. Dacă ai nevoie de văl ca să se citească,
      ai ales cadrul greșit — vezi de ce a căzut direcția B, în README. */
+  --scrim-photo: linear-gradient(to right, rgba(42, 75, 58, 0.62) 0%, rgba(42, 75, 58, 0.28) 55%, rgba(42, 75, 58, 0) 100%);
   --scrim-photo-bottom: linear-gradient(to top, rgba(42, 75, 58, 0.66) 0%, rgba(42, 75, 58, 0) 60%);
 
   --focus-ring: 3px solid var(--color-brand);

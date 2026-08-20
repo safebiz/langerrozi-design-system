@@ -78,6 +78,8 @@ h1, h2, h3, h4, p { overflow-wrap: break-word; }
   background: var(--rule-color); border: 0; margin: var(--space-6) 0;
 }
 .rule--center { margin-left: auto; margin-right: auto; }
+/* Pe fundal închis linia de brand cade la 2,0:1 și dispare — trece pe verde pal. */
+.rule--on-dark { background: var(--color-sage); }
 
 /* ---- Buttons -----------------------------------------------------------
    Alb pe verde de brand = 5,04:1 ✅. La hover mergem pe verde ÎNCHIS
@@ -161,6 +163,27 @@ h1, h2, h3, h4, p { overflow-wrap: break-word; }
 .service-card p { color: var(--text-muted); margin-bottom: var(--space-6); flex: 1; }
 .service-card .link { font-weight: var(--fw-medium); color: var(--color-brand); }
 .service-card--btn { cursor: pointer; font: inherit; width: 100%; border: 1px solid var(--border-default); }
+.service-card__figure {
+  margin: 0 0 var(--space-6); border-radius: var(--radius-md); overflow: hidden; aspect-ratio: 3 / 2;
+}
+.service-card__figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- Figura foto (semnătura fotografică) -------------------------------
+   Mult spațiu gol în cadru, subiect descentrat, lumină laterală caldă.
+   Textul suprapus stă pe zona de perete gol — NICIODATĂ peste subiect.
+   Vălul (--scrim-photo-bottom) e o asigurare, nu o soluție: dacă ai nevoie
+   de el ca textul să se citească, ai ales cadrul greșit. Vezi de ce a căzut
+   direcția B („Ablak") în README.                                        */
+.figure { margin: 0; border-radius: var(--radius-xl); overflow: hidden; position: relative; }
+.figure img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.figure--tall { aspect-ratio: 3 / 4; }
+.figure--wide { aspect-ratio: 3 / 2; }
+.figure--quiet { border-radius: 0; }
+.figure__caption {
+  position: absolute; inset: auto 0 0 0; padding: var(--space-8) var(--space-6);
+  background: var(--scrim-photo-bottom); color: var(--color-white);
+}
+.figure__caption h2, .figure__caption h3 { color: var(--color-white); }
 
 /* ---- Hero --------------------------------------------------------------
    O singură componentă care se reflowează: pe telefon fotografia stă
